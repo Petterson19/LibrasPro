@@ -1,0 +1,27 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Libras Opportunities Scraper — Python dependencies
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Core HTTP & parsing
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.2.0          # faster HTML parser for BS4
+
+# Data & Excel export
+pandas>=2.2.0
+openpyxl>=3.1.2      # Excel (.xlsx) engine
+
+# Browser automation (for JS-heavy pages)
+selenium>=4.20.0
+undetected-chromedriver>=3.5.5
+
+# Scheduling
+schedule>=1.2.1
+
+# Optional — SerpAPI (paid, ~100 free searches/month on free tier)
+# Uncomment if you have an API key:
+# google-search-results>=2.4.2    # pip name for serpapi
+
+# Utilities (usually already installed)
+urllib3>=2.2.0

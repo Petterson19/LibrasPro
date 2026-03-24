@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oportunidades LIBRAS — Rio Grande do Sul</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; color: #333; }
+  header { background: linear-gradient(135deg, #1a237e, #283593); color: white; padding: 2rem; }
+  header h1 { font-size: 1.8rem; margin-bottom: .5rem; }
+  header p { opacity: .85; font-size: .9rem; }
+  .stats { display: flex; gap: 1rem; padding: 1.5rem 2rem; flex-wrap: wrap; }
+  .stat-card { background: white; border-radius: 10px; padding: 1rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,.08); flex: 1; min-width: 150px; }
+  .stat-card .num { font-size: 2rem; font-weight: 700; color: #1a237e; }
+  .stat-card .lbl { font-size: .8rem; color: #777; text-transform: uppercase; letter-spacing: .05em; }
+  .filters { padding: 1rem 2rem; background: white; border-bottom: 1px solid #eee; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .filters span { font-weight: 600; margin-right: .5rem; color: #555; font-size: .85rem; }
+  .filter-btn { background: #e8eaf6; color: #3949ab; border: none; border-radius: 20px; padding: .35rem .9rem; cursor: pointer; font-size: .8rem; transition: all .2s; }
+  .filter-btn:hover, .filter-btn.active { background: #3949ab; color: white; }
+  .filter-btn-all { background: #1a237e; color: white; }
+  .filter-paid { background: #e8f5e9; color: #2e7d32; }
+  .table-wrap { padding: 1rem 2rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  th { background: #1a237e; color: white; padding: .75rem 1rem; text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+  td { padding: .7rem 1rem; border-bottom: 1px solid #f0f0f0; font-size: .88rem; vertical-align: top; }
+  tr:hover td { background: #f8f9ff; }
+  a { color: #3949ab; text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  .type-tag { background: #e8eaf6; color: #3949ab; padding: .2rem .6rem; border-radius: 12px; font-size: .75rem; white-space: nowrap; }
+  .badge-high { background: #fff8e1; color: #f57f17; padding: .15rem .5rem; border-radius: 8px; font-size: .75rem; margin-left: .4rem; }
+  .hidden { display: none; }
+  footer { text-align: center; padding: 2rem; color: #999; font-size: .8rem; }
+  #search-box { border: 1px solid #ddd; border-radius: 20px; padding: .4rem 1rem; font-size: .85rem; min-width: 220px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🤟 Oportunidades para Intérpretes de LIBRAS</h1>
+  <p>Região: <strong>Rio Grande do Sul</strong> &nbsp;|&nbsp; Gerado em: 23/03/2026 17:02</p>
+</header>
+<div class="stats">
+  <div class="stat-card"><div class="num">2</div><div class="lbl">Total de oportunidades</div></div>
+  <div class="stat-card"><div class="num" style="color:#2e7d32">0</div><div class="lbl">Acima do threshold</div></div>
+  <div class="stat-card"><div class="num">1</div><div class="lbl">Tipos encontrados</div></div>
+  <div class="stat-card"><div class="num">1</div><div class="lbl">Fontes consultadas</div></div>
+</div>
+<div class="filters">
+  <span>Filtrar por tipo:</span>
+  <button class="filter-btn filter-btn-all active" onclick="filterType('all')">Todos</button>
+  <button class="filter-btn filter-paid" onclick="filterPaid()">💰 Só pagos</button>
+  <button class="filter-btn" onclick="filterType('Vaga CLT/PJ')">Vaga CLT/PJ</button>
+  &nbsp;&nbsp;
+  <input type="text" id="search-box" placeholder="Buscar por palavra-chave..." oninput="filterSearch(this.value)">
+</div>
+<div class="table-wrap">
+<table id="main-table">
+<thead>
+  <tr>
+    <th>#</th><th>Título</th><th>Tipo</th><th>Região</th>
+    <th>Pagamento</th><th>Data</th><th>Trecho</th><th>Fonte</th>
+  </tr>
+</thead>
+<tbody>
+
+        <tr class="opp-row" data-type="Vaga CLT/PJ" data-threshold="false">
+          <td>1</td>
+          <td><a href="https://www.vagas.com.br/vagas/v2800218/interprete-de-libras" target="_blank" rel="noopener">IntérpretedeLibras</a> </td>
+          <td><span class="type-tag">Vaga CLT/PJ</span></td>
+          <td>Rio Grande do Sul</td>
+          <td><em>não informado</em></td>
+          <td></td>
+          <td><small>Intérprete de Libras Grupo Safety World Técnico Descrição: O(a) profissional será responsável por realizar a interpretação simultânea e/ou consecutiva entre Português e Libras , bem como de Libras par</small></td>
+          <td><small>vagas.com.br</small></td>
+        </tr>
+        <tr class="opp-row" data-type="Vaga CLT/PJ" data-threshold="false">
+          <td>2</td>
+          <td><a href="https://www.vagas.com.br/vagas/v2800715/interprete-educacional-ii-uniritter-campus-fapa" target="_blank" rel="noopener">InterpreteEducacional II - Uniritter - Campus Fapa</a> </td>
+          <td><span class="type-tag">Vaga CLT/PJ</span></td>
+          <td>Rio Grande do Sul</td>
+          <td><em>não informado</em></td>
+          <td></td>
+          <td><small>Interprete Educacional II - Uniritter - Campus Fapa UniRitter Técnico INTERPRETE EDUCACIONAL II - UNIRITTER - Campus FAPA Essa posição é para atuar na UniRitter, que faz parte sobre a nossa oportunida</small></td>
+          <td><small>vagas.com.br</small></td>
+        </tr>
+</tbody>
+</table>
+</div>
+<footer>Gerado por Libras_Opportunities_Scraper.py — uso ético e responsável</footer>
+<script>
+let activeType = 'all';
+let paidOnly = false;
+let searchTerm = '';
+function applyFilters() {
+  const rows = document.querySelectorAll('.opp-row');
+  rows.forEach(row => {
+    let show = true;
+    if (activeType !== 'all' && row.dataset.type !== activeType) show = false;
+    if (paidOnly && row.dataset.threshold !== 'true') show = false;
+    if (searchTerm) {
+      const text = row.textContent.toLowerCase();
+      if (!text.includes(searchTerm)) show = false;
+    }
+    row.classList.toggle('hidden', !show);
+  });
+}
+function filterType(t) {
+  activeType = t; paidOnly = false;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  applyFilters();
+}
+function filterPaid() {
+  paidOnly = !paidOnly; activeType = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.toggle('active', paidOnly);
+  applyFilters();
+}
+function filterSearch(val) {
+  searchTerm = val.toLowerCase();
+  applyFilters();
+}
+</script>
+</body>
+</html>
