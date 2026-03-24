@@ -1,0 +1,92 @@
+name: 🤟 LIBRAS Daily Scraper
+
+on:
+  # Roda automaticamente todo dia às 10:00 UTC = 07:00 BRT (horário de Brasília)
+  schedule:
+    - cron: '0 10 * * *'
+
+  # Permite rodar manualmente pelo site do GitHub (botão "Run workflow")
+  workflow_dispatch:
+    inputs:
+      region:
+        description: 'Região(ões) — ex: RS ou RS,SC,PR'
+        required: false
+        default: 'RS'
+      days:
+        description: 'Quantos dias atrás buscar'
+        required: false
+        default: '2'
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # 1. Baixa o código do repositório
+      - name: 📥 Checkout do repositório
+        uses: actions/checkout@v4
+
+      # 2. Configura Python 3.12
+      - name: 🐍 Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      # 3. Instala o Google Chrome (necessário para Selenium)
+      - name: 🌐 Instalar Google Chrome
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y google-chrome-stable
+          google-chrome --version
+
+      # 4. Instala as dependências Python
+      - name: 📦 Instalar dependências
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 5. Roda o scraper
+      # As credenciais vêm dos Secrets do repositório (configurados abaixo)
+      - name: 🔍 Rodar o scraper
+        env:
+          EMAIL_FROM:     ${{ secrets.EMAIL_FROM }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          SERPAPI_KEY:    ${{ secrets.SERPAPI_KEY }}
+        run: |
+          # Usa o input manual se disponível, senão usa o padrão
+          REGION="${{ github.event.inputs.region || 'RS' }}"
+          DAYS="${{ github.event.inputs.days || '2' }}"
+
+          python Libras_Opportunities_Scraper.py \
+            --region "$REGION" \
+            --days "$DAYS" \
+            --email "${{ secrets.EMAIL_FROM }}"
+
+      # 6. Salva os arquivos gerados como artefato (fica disponível por 7 dias no GitHub)
+      - name: 💾 Salvar resultados como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-libras-${{ github.run_number }}
+          path: output/
+          retention-days: 7
+
+      # 7. Notifica por email em caso de falha
+      - name: ❌ Notificar falha
+        if: failure()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.EMAIL_FROM }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "⚠️ LIBRAS Scraper falhou — ${{ github.run_number }}"
+          body: |
+            O scraper automático falhou na execução de hoje.
+            
+            Veja os detalhes em:
+            https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          to: ${{ secrets.EMAIL_FROM }}
+          from: ${{ secrets.EMAIL_FROM }}
